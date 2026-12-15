@@ -2,7 +2,6 @@ package vn.shinnono.modules;
 
 import meteordevelopment.meteorclient.events.world.TickEvent;
 import meteordevelopment.meteorclient.settings.BoolSetting;
-import meteordevelopment.meteorclient.settings.DoubleSetting;
 import meteordevelopment.meteorclient.settings.IntSetting;
 import meteordevelopment.meteorclient.settings.Setting;
 import meteordevelopment.meteorclient.settings.SettingGroup;
@@ -44,7 +43,7 @@ public class EasyPlaceModule extends Module {
 
     private final Setting<Boolean> holdToPlace = sgGeneral.add(new BoolSetting.Builder()
         .name("hold-to-place").description("Only place while the use key is held.")
-        .defaultValue(true).build());
+        .defaultValue(false).build());
 
     private int ticks;
 
