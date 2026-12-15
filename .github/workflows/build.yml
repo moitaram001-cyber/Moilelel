@@ -1,0 +1,37 @@
+name: Build Shinnono
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+
+      - name: Build addon
+        run: chmod +x gradlew && ./gradlew --no-daemon clean build
+
+      - name: Verify remapped JAR
+        run: |
+          test -f build/libs/Shinnono-1.21.11.jar
+          test "$(head -c 4 build/libs/Shinnono-1.21.11.jar | od -An -tx1 | tr -d ' \n')" = "504b0304"
+
+      - name: Upload addon artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Shinnono-1.21.11
+          path: build/libs/Shinnono-1.21.11.jar
+          if-no-files-found: error
