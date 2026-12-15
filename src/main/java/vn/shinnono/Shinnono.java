@@ -9,6 +9,11 @@ public class Shinnono extends MeteorAddon {
     public static final Category CATEGORY = new Category("Shinnono");
 
     @Override
+    public void onRegisterCategories() {
+        Modules.registerCategory(CATEGORY);
+    }
+
+    @Override
     public void onInitialize() {
         Modules.get().add(new EasyPlaceModule());
     }
